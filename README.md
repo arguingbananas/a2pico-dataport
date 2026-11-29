@@ -14,7 +14,7 @@ On a 1979 Apple II+ (48K) with an A2Pico2 Lite W in slot 5:
 | tearing (grabber, 935 captures) | **0** captures more than 1% off a real frame |
 | data integrity | 40 of 40 frames read back byte for byte (first version, frames built in), and the last frame of every run |
 
-The demo clip is `hello_apple.gif` with its birds redrawn as seagulls (`demo/make_gulls.py`).
+The demo clip is `hello_apple.gif` titled A2PICO, with its birds redrawn as seagulls (`demo/make_gulls.py`).
 
 ## How it works
 
