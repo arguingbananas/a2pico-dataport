@@ -1,0 +1,6 @@
+build/
+*.bin
+*.o
+*.a2pc
+__pycache__/
+tools/*.mkv
