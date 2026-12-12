@@ -1,12 +1,14 @@
 cmake_minimum_required(VERSION 3.13...3.27)
 
-# a2pico library: the copy a2picoMb fetched (A2PICO_SRC), or fetch it
+# a2pico library: a local copy (A2PICO_SRC), or the pinned commit below (see "Pinned upstreams" in
+# README.md for how to move it)
 set(A2PICO_SRC "" CACHE PATH "a2pico library source (optional)")
+set(A2PICO_COMMIT d7e54168ad379bc26123a6167f0ecb5b78cdf4f2)   # oliverschmidt/a2pico main, 10 Dec 2026
 include(FetchContent)
 if (A2PICO_SRC)
     FetchContent_Declare(a2pico SOURCE_DIR ${A2PICO_SRC})
 else ()
-    FetchContent_Declare(a2pico GIT_REPOSITORY https://github.com/oliverschmidt/a2pico.git GIT_TAG main)
+    FetchContent_Declare(a2pico GIT_REPOSITORY https://github.com/oliverschmidt/a2pico.git GIT_TAG ${A2PICO_COMMIT})
 endif ()
 FetchContent_MakeAvailable(a2pico)
 

@@ -67,6 +67,19 @@ python3 PATH/tools/dpload.py --port /dev/ttyS0 clip.a2pc           # ~50 s for 2
 python3 PATH/tools/dpplay2_run.py --port /dev/ttyS0 --clip clip.bin --frames 319
 ```
 
+### Pinned upstreams
+
+The firmware build uses fixed commits of the code it pulls in, so a change upstream (or a moved tag)
+can't slip into a build unnoticed:
+
+- the [a2pico](https://github.com/oliverschmidt/a2pico) library: `A2PICO_COMMIT` in
+  `firmware/CMakeLists.txt` (`-DA2PICO_SRC=PATH` builds against a local copy instead);
+- the Pico SDK in CI: `ref:` in `.github/workflows/ci.yml` (2.2.0's commit).
+
+To move one: look up the new commit (`git ls-remote https://github.com/oliverschmidt/a2pico.git main`),
+read what changed, put the full hash in, rebuild, and check the card (`dpload.py`, `dpplay2_run.py`)
+before committing.
+
 The clip stays in the card's RAM until power-off. The A2Pico2 Lite W feeds its USB 5 V line from
 the Apple II's +5 V through a diode (for USB-host use); when it's in a slot and connected to a
 computer, put a USB power blocker in the cable.
