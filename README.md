@@ -87,12 +87,52 @@ The clip stays in the card's RAM until power-off. The A2Pico2 Lite W feeds its U
 the Apple II's +5 V through a diode (for USB-host use); when it's in a slot and connected to a
 computer, put a USB power blocker in the cable.
 
+## Music video: with the Mockingboard, and with the Apple II decoding
+
+With a firmware that is a Mockingboard and a data port in one card (a2picoMb built with
+`A2PICOMB_DATAPORT`, not yet published), the 6502 can play the clip and music together. The music
+(`tools/mvtrack.py`: an original I-vi-IV-V tune arranged for the 319 frames) is a track of AY register
+writes in Apple RAM, made after each flip, so it is locked to the picture.
+
+- `tools/dpplaymv.s`: dpplay2 plus the track. The card decodes; the 6502 copies 8 KB a frame.
+- `tools/dpplayd.s`: **the Apple II decodes.** The card only serves the clip as a byte stream
+  (`$C0nE` read: next byte, `$C0nF` write: rewind). `tools/a2pd.py` codes each frame as the bytes that
+  differ from frame k-2 (the hidden page holds it), as tokens the 6502 applies straight into the page.
+  Frames are timed with the Mockingboard's VIA timer 2 (decoding takes 0.1-4.6 fields), and a guard
+  stops the player cleanly if the stream ever got out of step: a run may not reach the end of the
+  page, and each frame ends with a sync byte.
+
+```bash
+python3 PATH/tools/a2pd.py clip.bin clip.a2pd                # version 2 clip: the Apple II decodes it
+python3 PATH/tools/dpload.py --port /dev/ttyS0 clip.a2pd     # (or clip.a2pc for dpplaymv)
+python3 PATH/tools/dpplaymv_run.py --port /dev/ttyS0 --clip clip.bin --out DIR --player dpplayd
+```
+
+`dpplaymv_run.py` records the grabber and the card's USB audio (Linux, PipeWire) and muxes them into
+`DIR/musicvideo.mkv`; `tools/mvcheck.py` checks the soundtrack's melody against the score.
+
+On the II+ (gull clip, 319 frames):
+
+| | dpplaymv (card decodes) | dpplayd (Apple II decodes) |
+|---|---|---|
+| frame rate | 9.92 fps | 9.92 fps |
+| last frame, tearing | exact, none | exact, none |
+| melody notes on time | 102 of 102 | 102 of 102 |
+| 6502 time left at 10 fps | ~12% | ~83% |
+| clip / upload | 210 KB / 53 s | 282 KB / 70 s |
+| a bad read | one wrong byte for a frame | the player stops cleanly |
+
 ## Tests
 
 - `make test`: the a2pc format round trip on a synthetic clip, in Python and in the card's C
   decoder (`firmware/clipdec.c`, built for the host).
+- `make test` also checks `a2pd.py` (round trip, sync bytes, no run on a screen hole).
 - `tools/sim_dpup.py CLIP.a2pc` and `tools/sim_dpplay2.py CLIP.bin`: the 6502 upload relay and
   the player in py65, against models of the card (and of the II+ floating bus).
+  `tools/sim_dpplaymv.py CLIP.bin` and `tools/sim_dpplayd.py CLIP.a2pd CLIP.bin` do the same for the
+  music video players (AY state after every frame, flip timing; `CORRUPT=N` / `CORRUPT=+N` drops or
+  doubles a stream byte to exercise the guard).
+- `tools/stream_probe.py CLIP.a2pd`: reads the card's byte stream from the 6502 and compares it.
 - On the Apple II: `dpplay2_run.py` checks underruns, vertical-blank give-ups and the last frame;
   with `--record` and `tools/score_recording.py` a USB video grabber scores every capture.
 
