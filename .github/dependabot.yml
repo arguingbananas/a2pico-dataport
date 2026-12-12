@@ -1,0 +1,12 @@
+# Dependabot: weekly pull requests for newer versions of what this repository depends on.
+# - github-actions: the actions in .github/workflows, pinned to commit SHAs (a newer version comes
+#   as a PR that changes the hash; CI runs on it).
+# Not covered, watched by hand (see "Pinned upstreams" in README.md): the a2pico library
+# (A2PICO_COMMIT in firmware/CMakeLists.txt) and the Pico SDK commit in ci.yml; cc65 and the ARM
+# toolchain come from Ubuntu's archive in CI (pinned only by the runner image, ubuntu-24.04).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
