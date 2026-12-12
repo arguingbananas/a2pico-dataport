@@ -49,6 +49,9 @@ The demo clip is `hello_apple.gif` titled A2PICO, with its birds redrawn as seag
 | `$C0nA` | read: upload status: 0 none, 1 receiving, 2 checking, 3 OK, 4 bad, 5 too big |
 | `$C0nB-D` | read: bytes received (`$C0nB` latches) |
 
+`dpplay2.s` claims the window by reading `$Cn10`, which also works with the combined Mockingboard + data port
+firmware (a2picoMb with `A2PICOMB_DATAPORT`), where only `$Cn10-$Cn3F` claims it.
+
 ## Using it
 
 You need [a2kit](https://github.com/arguingbananas/a2kit) (its receiver on the Apple II and its
