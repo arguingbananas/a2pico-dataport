@@ -13,7 +13,7 @@ jobs:
     name: clip format + 6502 programs
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1 (pinned to a commit)
       - run: sudo apt-get update && sudo apt-get install -y cc65
       - run: make test
       - run: make all
@@ -22,9 +22,9 @@ jobs:
     name: firmware
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1 (pinned to a commit)
       - name: Pico SDK 2.2.0
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1 (pinned to a commit)
         with:
           repository: raspberrypi/pico-sdk
           ref: a1438dff1d38bd9c65dbd693f0e5db4b9ae91779   # pico-sdk 2.2.0 (pinned: a tag can be moved)
@@ -41,7 +41,7 @@ jobs:
           cd firmware
           cmake -B ../build -DCMAKE_BUILD_TYPE=Release
           cmake --build ../build -j "$(nproc)"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9   # v7.0.2 (pinned to a commit)
         with:
           name: a2pico-dataport-uf2
           path: build/*.uf2
