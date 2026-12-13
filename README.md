@@ -50,7 +50,7 @@ The demo clip is `hello_apple.gif` titled A2PICO, with its birds redrawn as seag
 | `$C0nB-D` | read: bytes received (`$C0nB` latches) |
 
 `dpplay2.s` claims the window by reading `$Cn10`, which also works with the combined Mockingboard + data port
-firmware (a2picoMb with `A2PICOMB_DATAPORT`), where only `$Cn10-$Cn3F` claims it.
+firmware ([a2picoMb-dataport](https://github.com/arguingbananas/a2picoMb-dataport)), where only `$Cn10-$Cn3F` claims it.
 
 ## Using it
 
@@ -89,8 +89,10 @@ computer, put a USB power blocker in the cable.
 
 ## Music video: with the Mockingboard, and with the Apple II decoding
 
-With a firmware that is a Mockingboard and a data port in one card (a2picoMb built with
-`A2PICOMB_DATAPORT`, not yet published), the 6502 can play the clip and music together. The music
+With a firmware that is a Mockingboard and a data port in one card ([a2picoMb-dataport](https://github.com/arguingbananas/a2picoMb-dataport): a2picoMb with this data
+port added; download `a2picoMb-USB-DEV-DP_<release>.uf2` from its
+[releases](https://github.com/arguingbananas/a2picoMb-dataport/releases)), the 6502 can play the
+clip and music together. The music
 (`tools/mvtrack.py`: an original I-vi-IV-V tune arranged for the 319 frames) is a track of AY register
 writes in Apple RAM, made after each flip, so it is locked to the picture.
 
@@ -139,8 +141,9 @@ On the II+ (gull clip, 319 frames):
 ## Status
 
 An experiment that works: it has played the clip on one Apple II+. Next: keep clips in the card's
-flash so they survive power-off, faster uploads, a2kit commands for it, and a firmware that is a
-Mockingboard ([a2picoMb](https://github.com/shunkita/a2picoMb)) and a data port at once.
+flash so they survive power-off, faster uploads and a2kit commands for it. The firmware that is a Mockingboard
+([a2picoMb](https://github.com/shunkita/a2picoMb)) and a data port at once is now its own project,
+[a2picoMb-dataport](https://github.com/arguingbananas/a2picoMb-dataport) (first release 2026-12-11-dp1).
 
 ## Credits
 
